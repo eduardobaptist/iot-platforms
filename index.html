@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitoramento de Ambientes - IoT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cor-principal: #1f4037;
+            --cor-gradiente: linear-gradient(to right, #1f4037, #99f2c8);
+            --cor-secundaria: #2980b9;
+            --cor-fundo: #f7f9fc;
+            --cor-branca: #ffffff;
+            --cor-card: #ffffff;
+            --sombra-card: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-principal);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--cor-gradiente);
+            color: var(--cor-branca);
+            padding: 40px 20px 30px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header img {
+            height: 60px;
+            margin-top: 10px;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            background-color: #ffffff;
+            box-shadow: inset 0 -1px 0 #e0e0e0;
+            padding: 12px;
+        }
+
+        .menu a {
+            margin: 0 10px;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background-color: #e3f9f2;
+            color: #1f4037;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .menu a:hover {
+            background-color: #c4f2e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            animation: fadeIn 1s ease;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: var(--cor-principal);
+        }
+
+        .sensor {
+            background-color: var(--cor-card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 20px var(--sombra-card);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .sensor:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .sensor h3 {
+            font-size: 20px;
+            color: var(--cor-secundaria);
+            margin-bottom: 15px;
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 500px;
+            height: 280px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            .menu a {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            iframe {
+                height: 220px;
+            }
+
+            .sensor h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+
+    <script>
+        function showEnvironment(env) {
+            const environments = document.getElementsByClassName('environment');
+            for (let i = 0; i < environments.length; i++) {
+                environments[i].classList.add('hidden');
+            }
+            document.getElementById(env).classList.remove('hidden');
+        }
+
+        window.onload = () => showEnvironment('ambiente1');
+    </script>
+</head>
+
+<body>
+    <header>
+        <h1><i class="fas fa-heartbeat"></i> Monitoramento de Ambientes - IoT</h1>
+        <img src="imagens/logoIFFAR.png" alt="Instituto Federal Farroupilha - Campus Panambi" />
+    </header>
+
+    <nav class="menu">
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente1')">
+            <i class="fas fa-running"></i> Atividade Física
+        </a>
+    </nav>
+
+    <section id="ambiente1" class="container environment">
+        <h2>Ambiente: Atividade Física</h2>
+
+        <div class="sensor">
+            <h3><i class="fas fa-heartbeat"></i> Batimentos por Minuto</h3>
+            <iframe
+                src="https://thingspeak.com/channels/3051954/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Batimentos+por+Minuto&type=line"></iframe>
+        </div>
+
+        <div class="sensor">
+            <h3><i class="fas fa-shoe-prints"></i> Passos por Minuto</h3>
+            <iframe
+                src="https://thingspeak.com/channels/3051954/charts/2?bgcolor=%23ffffff&color=%232980b9&dynamic=true&results=60&title=Passos+por+Minuto&type=line"></iframe>
+        </div>
+
+        <div class="sensor">
+            <h3><i class="fas fa-fire-alt"></i> Calorias Gastas</h3>
+            <iframe
+                src="https://thingspeak.com/channels/3051954/charts/3?bgcolor=%23ffffff&color=%23f39c12&dynamic=true&results=60&title=Calorias+Gastas&type=line"></iframe>
+        </div>
+    </section>
+</body>
+
+</html>
